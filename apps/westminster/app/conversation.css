@@ -1,0 +1,638 @@
+.app-shell {
+  --gutter: clamp(20px, 3vw, 60px);
+  min-height: 100dvh;
+  background: #121617;
+}
+.in-court {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+.in-court #court-main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.court-heading,
+.insignia,
+.court-tools,
+.menu-button,
+.thread-heading,
+.talk-box,
+.speak,
+.court-menu button,
+.lead-list span,
+.text-action {
+  display: flex;
+  align-items: center;
+}
+.court-heading {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  background: #101415;
+  border-bottom: 1px solid #ffffff1c;
+  min-height: 74px;
+  padding: 0 var(--gutter);
+  flex-shrink: 0;
+}
+.insignia {
+  justify-self: start;
+  color: #fff5e3;
+  font: 1.9rem/1 var(--serif);
+  letter-spacing: -0.05em;
+  padding: 0;
+  gap: 13px;
+}
+.insignia svg {
+  color: var(--gold);
+  --rose-line: #101415;
+}
+.court-date {
+  color: #d6cfc0;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+.court-tools {
+  justify-self: end;
+  gap: 22px;
+}
+.court-tools button {
+  font-size: 0.94rem;
+  gap: 10px;
+  min-height: 42px;
+}
+.court-tools button:hover,
+.thread-help:hover,
+.skip-lesson:hover,
+.text-action,
+.back-court,
+.gain {
+  color: var(--gold);
+}
+.court-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.court-menu button {
+  padding: 13px 10px;
+  text-align: left;
+  gap: 12px;
+  border-radius: 7px;
+}
+.court-menu button:hover {
+  background: #ffffff0c;
+}
+.court-menu svg {
+  color: var(--gold);
+}
+.text-action {
+  padding: 10px 0;
+  gap: 8px;
+  text-align: left;
+}
+.older-minutes article {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.older-minutes summary {
+  cursor: pointer;
+  color: var(--gold);
+  padding-block: 10px;
+}
+.audience-wrap {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+.tableau {
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1c1b16;
+}
+.backdrop,
+.tableau:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.tableau:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #0b0d0ef5, #0b0d0eb5 20%, #0b0d0e00 57%),
+    linear-gradient(90deg, #14111108 55%, #15161738);
+}
+.backdrop {
+  object-position: 47% 38%;
+  animation: reveal 0.55s ease-out;
+}
+.painting-fair {
+  object-position: 25% 46%;
+}
+.tableau-copy {
+  padding: clamp(24px, 4vw, 82px);
+  width: 100%;
+}
+.location,
+.caption {
+  font-size: 0.78rem;
+  color: #f0cc89;
+  text-transform: uppercase;
+  font-weight: 650;
+  letter-spacing: 0.17em;
+}
+.tableau h1 {
+  font-size: clamp(2.6rem, 4.6vw, 5.65rem);
+  letter-spacing: -0.057em;
+  margin: 15px 0 0;
+  text-wrap: balance;
+  line-height: 1.04;
+  color: #fff7e9;
+}
+.tableau p {
+  margin-top: 16px;
+  line-height: 1.5;
+  color: #ece5d7;
+  font-size: 1.08rem;
+}
+.hearing-room {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at top left, #202625, #171c1d 58%);
+  border-left: 1px solid #ffffff12;
+  --inset: max(clamp(28px, 4vw, 80px), calc((100% - 750px) / 2));
+}
+.thread-heading,
+.speak-panel,
+.transcript {
+  padding-inline: var(--inset);
+}
+.thread-heading {
+  padding-top: clamp(22px, 5vh, 80px);
+  padding-bottom: clamp(20px, 3.4vh, 50px);
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.thread-heading h2 {
+  font-size: clamp(1.8rem, 2.65vw, 3.4rem);
+  letter-spacing: -0.046em;
+  color: #fcf3e1;
+  margin-top: 11px;
+  text-wrap: balance;
+}
+.skip-lesson,
+.thread-help {
+  font-size: 0.915rem;
+  color: #bbbdb7;
+  white-space: nowrap;
+  padding: 9px 0;
+}
+.transcript {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #626a67 transparent;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding-block: 6px 16px;
+}
+.transcript:focus-visible {
+  outline-offset: -4px;
+}
+.speech {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 17px;
+  align-items: start;
+  margin-bottom: clamp(20px, 2.8vh, 42px);
+}
+.speech:last-child {
+  margin-bottom: 0;
+}
+.speech header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 2px 0 6px;
+}
+.speech b {
+  font-size: 1rem;
+  color: #eccb90;
+  font-weight: 600;
+}
+.speech small {
+  overflow-wrap: anywhere;
+  color: #abb2ad;
+  font-size: 0.89rem;
+}
+.speech p,
+.king-says {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.speech p {
+  font: clamp(1.18rem, 1.44vw, 1.5rem)/1.5 var(--serif);
+  color: #f3eddf;
+  letter-spacing: -0.015em;
+}
+.likeness,
+.clerk-mark {
+  width: 53px;
+  height: 53px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #bf96558f;
+}
+.clerk-mark {
+  display: grid;
+  place-items: center;
+  background: #252d2c;
+  color: #c9c6b8;
+  box-shadow: 0 0 0 1px #505957;
+}
+.speech.clerk p {
+  font: 1rem/1.56 var(--sans);
+  color: #d3d9d4;
+  letter-spacing: 0;
+}
+.speech.clerk b {
+  color: #cbcfcb;
+}
+.king-says {
+  padding: 13px 20px;
+  margin: 8px 0 22px auto;
+  background: #2c3938;
+  border-radius: 17px 17px 4px 17px;
+  font-size: 1rem;
+  color: #f0f4f0;
+  line-height: 1.5;
+  width: fit-content;
+  max-width: 86%;
+}
+.direction {
+  font: italic 1.05rem/1.35 var(--serif);
+  color: #b3b7b0;
+  margin: 2px 0 18px;
+  text-wrap: balance;
+}
+.speak-panel {
+  padding-block: clamp(10px, 2.4vh, 32px) clamp(20px, 4vh, 55px);
+  flex-shrink: 0;
+}
+.practice-tip {
+  font-size: 0.958rem;
+  color: #c1c8c4;
+  margin-bottom: 14px;
+}
+.utterances {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-height: clamp(102px, 23dvh, 235px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.utterances button {
+  font-size: 0.95rem;
+  text-align: left;
+  line-height: 1.32;
+  min-height: 43px;
+  padding: 10px 17px;
+  border-radius: 9px;
+  color: #f0d6a5;
+  border: 1px solid #776446;
+  background: #282823;
+}
+.utterances .featured {
+  color: #241f16;
+  background: #e9c684;
+  border-color: #e9c684;
+  font-weight: 650;
+}
+.utterances button:hover:not(:disabled) {
+  border-color: #e1c387;
+  background: #3c3527;
+}
+.utterances .featured:hover:not(:disabled),
+.speak:hover:not(:disabled) {
+  background: #ffda97;
+}
+.talk-box {
+  margin-top: 16px;
+  border: 1px solid #535b59;
+  border-radius: 14px;
+  padding: 10px;
+  background: #222829;
+  min-height: 70px;
+  gap: 8px;
+}
+.talk-box:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px #dfb76820;
+}
+.talk-box textarea {
+  resize: none;
+  border: none;
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  max-height: 90px;
+  padding: 10px 8px;
+  line-height: 1.5;
+  background: transparent;
+  outline: none;
+  field-sizing: content;
+}
+.talk-box textarea::placeholder {
+  color: #aeb5b3;
+}
+.talk-more {
+  font-size: 1.6rem;
+  line-height: 1;
+  padding: 7px;
+  color: #d0d5d3;
+}
+.speak {
+  gap: 7px;
+  background: #ebca8c;
+  color: #261f14;
+  padding: 11px 16px;
+  font-size: 0.965rem;
+  border-radius: 8px;
+  font-weight: 650;
+  min-height: 44px;
+}
+.speak:disabled {
+  background: #383f3f;
+  color: #b5bebb;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
+}
+@media (max-height: 785px) and (min-width: 761px) {
+  .court-heading {
+    min-height: 60px;
+  }
+  .thread-heading {
+    padding-block: 22px 16px;
+  }
+  .thread-heading h2 {
+    margin-top: 6px;
+    font-size: 1.95rem;
+  }
+  .speech p {
+    font-size: 1.17rem;
+    line-height: 1.42;
+  }
+  .speech {
+    margin-bottom: 18px;
+  }
+  .speak-panel {
+    padding-block: 10px 18px;
+  }
+  .talk-box {
+    margin-top: 12px;
+    min-height: 57px;
+    padding: 7px;
+  }
+}
+@media (max-width: 1050px) {
+  .audience-wrap {
+    grid-template-columns: 39fr 61fr;
+  }
+  .hearing-room {
+    --inset: 26px;
+  }
+  .likeness,
+  .clerk-mark {
+    height: 42px;
+    width: 42px;
+  }
+  .tableau-copy {
+    padding: 30px;
+  }
+}
+@media (max-width: 760px) {
+  .court-heading {
+    min-height: 55px;
+    --gutter: 16px;
+  }
+  .insignia {
+    font-size: 1.5rem;
+    gap: 8px;
+  }
+  .insignia svg {
+    width: 25px;
+  }
+  .court-date {
+    font-size: 0.84rem;
+  }
+  .court-tools {
+    gap: 8px;
+  }
+  .menu-button span {
+    display: none;
+  }
+  .back-court {
+    font-size: 0.85rem;
+  }
+  .audience-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .tableau {
+    height: clamp(88px, 19dvh, 190px);
+    flex-shrink: 0;
+  }
+  .tableau-copy {
+    padding: 15px 20px;
+  }
+  .tableau h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    margin-top: 2px;
+  }
+  .tableau p {
+    font-size: 0.89rem;
+    margin-top: 4px;
+  }
+  .tableau:after {
+    background: linear-gradient(0deg, #0f1315ed, #09080833 95%);
+  }
+  .painting-fair {
+    object-position: 46% 44%;
+  }
+  .hearing-room {
+    --inset: 18px;
+    border: 0;
+    flex: 1;
+  }
+  .thread-heading {
+    padding-block: 13px;
+    flex-shrink: 0;
+  }
+  .thread-heading h2 {
+    margin-top: 4px;
+    font-size: 1.52rem;
+  }
+  .caption,
+  .location {
+    font-size: 0.69rem;
+  }
+  .speech {
+    gap: 11px;
+    margin-bottom: 19px;
+  }
+  .likeness,
+  .clerk-mark {
+    height: 36px;
+    width: 36px;
+  }
+  .speech header {
+    margin: 0 0 5px;
+    gap: 0 8px;
+  }
+  .speech b {
+    font-size: 0.96rem;
+  }
+  .speech small {
+    font-size: 0.83rem;
+  }
+  .speech p {
+    font-size: 1.08rem;
+    line-height: 1.44;
+  }
+  .speech.clerk p {
+    font-size: 1rem;
+  }
+  .speak-panel {
+    padding-block: 9px max(14px, env(safe-area-inset-bottom));
+  }
+  .practice-tip {
+    font-size: 0.88rem;
+    margin-bottom: 11px;
+  }
+  .utterances {
+    gap: 7px;
+    max-height: 22dvh;
+  }
+  .utterances button {
+    font-size: 0.89rem;
+    min-height: 40px;
+    padding: 9px 12px;
+  }
+  .talk-box {
+    min-height: 52px;
+    padding: 5px;
+    margin-top: 10px;
+    gap: 3px;
+  }
+  .speak {
+    padding: 10px 14px;
+  }
+  .speak span {
+    display: none;
+  }
+  .king-says {
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  .court-menu {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .court-date {
+    display: none;
+  }
+  .court-heading {
+    grid-template-columns: 1fr auto;
+  }
+  .hearing-room {
+    --inset: 16px;
+  }
+  .court-menu button {
+    min-height: 46px;
+  }
+}
+@media (max-height: 680px) and (max-width: 760px) {
+  .tableau {
+    height: 74px;
+  }
+  .location,
+  .tableau p {
+    display: none;
+  }
+  .tableau-copy {
+    padding-block: 10px;
+  }
+  .thread-heading {
+    padding-block: 9px;
+  }
+  .practice-tip {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  .utterances {
+    max-height: 17dvh;
+  }
+}
+@media (max-height: 520px) {
+  .court-heading {
+    min-height: 44px;
+  }
+  .tableau,
+  .caption,
+  .practice-tip {
+    display: none;
+  }
+  .audience-wrap {
+    grid-template-columns: 1fr;
+  }
+  .thread-heading {
+    padding-block: 4px;
+  }
+  .thread-heading h2 {
+    font-size: 1.23rem;
+  }
+  .speak-panel {
+    padding-block: 6px;
+  }
+  .utterances {
+    flex-wrap: nowrap;
+    max-height: 18dvh;
+  }
+  .utterances button {
+    flex: none;
+    max-width: 75vw;
+  }
+  .talk-box {
+    padding: 4px;
+    margin-top: 5px;
+    min-height: 48px;
+  }
+}

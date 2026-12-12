@@ -1,0 +1,199 @@
+.transcript .written {
+  display: block;
+  border-inline-start: 2px solid #769e95;
+  background: linear-gradient(95deg, #88bdac12, #88bdac07);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 20px 17px;
+}
+.transcript .written header {
+  align-items: center;
+  margin: 0 0 7px;
+  gap: 8px;
+  color: #a7ccc1;
+}
+.transcript .written b,
+.clerk-sheet h4,
+.clerk-order small {
+  color: #a7ccc1;
+  font: 650 0.78rem/1.45 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.transcript .written p {
+  line-height: 1.52;
+  font-size: 1rem;
+  color: #e1e7df;
+}
+.transcript .written h3 {
+  font: 1.48rem/1.25 var(--serif);
+  color: #f1ecdb;
+  margin: 0 0 7px;
+  letter-spacing: -0.02em;
+}
+.transcript .written + .written {
+  margin-top: -8px;
+}
+.talk-box .ask-clerk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  border-right: 1px solid #475652;
+  color: #b6d5ca;
+  min-height: 36px;
+  padding: 0 13px 0 6px;
+  font-size: 0.94rem;
+  font-weight: 550;
+}
+.talk-box .ask-clerk:hover {
+  color: #f5ead1;
+}
+.clerk-intro,
+.clerk-order,
+.desk-case,
+.desk-option button {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.clerk-intro {
+  align-items: flex-start;
+}
+.clerk-intro .town-face {
+  width: 49px;
+  height: 49px;
+}
+.clerk-intro h3 {
+  font: 1.45rem/1.25 var(--serif);
+  margin-bottom: 4px;
+}
+.clerk-sheet p {
+  font: 1rem/1.5 var(--sans);
+  color: #d7ded6;
+  overflow-wrap: anywhere;
+}
+.clerk-order {
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: #8ec6b70d;
+  border-inline-start: 2px solid #80a398;
+  justify-content: space-between;
+}
+.clerk-order small {
+  display: block;
+  margin-bottom: 4px;
+}
+.clerk-order button,
+.desk-actions button,
+.desk-case,
+.desk-option button {
+  font: 500 0.95rem/1.4 var(--sans);
+  text-align: left;
+  color: #ecd1a2;
+  padding: 8px 11px;
+  border: 1px solid #665942;
+  border-radius: 7px;
+}
+.clerk-order button {
+  flex-shrink: 0;
+}
+.clerk-sheet section {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 20px;
+}
+.clerk-sheet h4 {
+  margin: 0 0 10px;
+}
+.desk-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.desk-option button,
+.desk-case {
+  width: 100%;
+  border: none;
+  padding: 5px 0;
+  gap: 9px;
+  align-items: baseline;
+}
+.desk-option button svg {
+  flex-shrink: 0;
+  transform: translateY(3px);
+}
+.desk-option button strong {
+  font-weight: 550;
+}
+.desk-option p,
+.desk-option small {
+  display: block;
+  margin-left: 26px;
+}
+.desk-option p {
+  font-size: 0.95rem;
+}
+.desk-option small,
+.desk-case small {
+  font-size: 0.88rem;
+  color: #b7c8be;
+  margin-block: 3px;
+}
+.desk-option + .desk-option {
+  margin-top: 11px;
+}
+.desk-case {
+  margin-top: 10px;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+.desk-case small {
+  white-space: nowrap;
+}
+.clerk-sheet button:hover:not(:disabled) {
+  color: #ffe7bc;
+  background: #e0b3620d;
+}
+.clerk-sheet button:disabled {
+  color: #a6b0ad;
+}
+.clerk-sheet .desk-actions button,
+.clerk-order button {
+  min-height: 40px;
+}
+@media (max-width: 760px) {
+  .transcript .written {
+    padding: 11px 13px 14px;
+  }
+  .transcript .written header:has(.margin-info) {
+    margin-bottom: 7px;
+  }
+  .transcript .written h3 {
+    font-size: 1.27rem;
+  }
+  .talk-box .ask-clerk {
+    padding: 0 10px 0 6px;
+    gap: 5px;
+    font-size: 0.89rem;
+  }
+  .clerk-order {
+    display: block;
+  }
+  .clerk-order button {
+    margin-top: 8px;
+  }
+  .clerk-intro .town-face {
+    width: 38px;
+    height: 38px;
+  }
+  .clerk-intro {
+    gap: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .talk-box .ask-clerk svg {
+    display: none;
+  }
+}

@@ -1,0 +1,653 @@
+.local-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.local-links h2 {
+  margin: 0;
+}
+.local-links button {
+  font-size: 13px;
+}
+.roll-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  background: var(--raised) url("/shire-market.webp") center 53% / cover;
+  color: var(--ink);
+  min-height: 171px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 25px clamp(21px, 3.1vw, 48px);
+}
+.roll-banner:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #172e22f0 1%,
+    #172e22c7 32%,
+    #192c233b 65%,
+    transparent
+  );
+}
+.roll-banner h1 {
+  font-size: clamp(47px, 4.6vw, 72px);
+  margin: 4px 0 9px;
+  letter-spacing: -0.02em;
+}
+.roll-banner p {
+  font-size: 14px;
+  color: var(--ink);
+}
+.roll-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin: 18px 0;
+}
+.roll-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 10px 18px;
+  font-size: 15px;
+  color: var(--muted);
+  border-radius: 0;
+}
+.roll-tabs button[aria-current="page"] {
+  color: var(--gold);
+  border-color: var(--border);
+  font-weight: 650;
+}
+.roll-tabs button:hover {
+  background: var(--raised);
+}
+.roll-tools {
+  display: flex;
+  gap: 15px;
+  align-items: start;
+  margin: 17px 0;
+}
+.roll-tools label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold);
+}
+.roll-tools label:first-child {
+  flex: 1;
+  max-width: 540px;
+}
+.roll-tools input,
+.roll-tools select,
+.index-select {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 9px 12px;
+  font-size: 15px;
+  background-color: var(--paper);
+  width: 100%;
+  margin-top: 4px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.folio-grid {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.62fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+.place-index {
+  overflow: hidden;
+}
+.place-index header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 13px;
+  background: var(--raised);
+  border-bottom: 1px solid var(--border);
+}
+.place-index header small {
+  font: 16px var(--serif);
+  color: var(--gold);
+}
+.index-list {
+  max-height: 70vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.index-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 9px 12px;
+}
+.index-list button:last-child {
+  border-bottom: 0;
+}
+.index-list button[aria-pressed="true"] {
+  background: var(--raised);
+  box-shadow: inset 3px 0 #63754d;
+}
+.index-list button:hover {
+  background: var(--raised);
+}
+.index-list button span {
+  font-size: 15px;
+  font-weight: 600;
+}
+.index-list button small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.index-select {
+  display: none;
+}
+.seat-folio {
+  overflow: hidden;
+}
+.seat-folio > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 22px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(110deg, var(--ground), var(--raised));
+}
+.seat-folio > header h2 {
+  font-size: clamp(38px, 4vw, 60px);
+  margin-top: 4px;
+}
+.seat-folio .map-mini {
+  font-size: 13px;
+  padding: 7px 10px;
+  min-height: 33px;
+}
+.folio-summary,
+.folio-section {
+  padding: 18px 22px;
+}
+.folio-summary > h3,
+.folio-section > h3,
+.audience-note h2,
+.estate-card h3 {
+  font-size: 30px;
+  line-height: 1.15;
+}
+.folio-summary > p,
+.audience-note p,
+.estate-card p,
+.case-file p,
+.folio-empty p,
+.folio-section .section-hint {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 7px 0;
+}
+.territory-measures {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.territory-measures span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.territory-measures b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.folio-section {
+  border-top: 1px solid var(--border);
+}
+.folio-section h3 {
+  margin: 2px 0 10px;
+}
+.folio-section h3 small {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 550;
+  padding: 2px 7px;
+  margin-left: 4px;
+  color: var(--gold);
+  background: var(--raised);
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.witness {
+  padding: 15px 0;
+}
+.witness + .witness {
+  border-top: 1px solid var(--border);
+}
+.witness:last-child {
+  padding-bottom: 2px;
+}
+.witness-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--raised);
+  width: 38px;
+  height: 38px;
+  font: italic 20px var(--serif);
+  flex-shrink: 0;
+}
+.witness h4 {
+  margin: 0;
+  font: 25px/1.1 var(--serif);
+}
+.witness-name p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.witness blockquote,
+.witness-answer {
+  margin: 10px 0;
+  color: var(--ink);
+  font:
+    18px/1.48 Georgia,
+    serif;
+}
+.witness-question {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--gold);
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+.witness-question svg {
+  flex-shrink: 0;
+}
+.witness-question:hover {
+  background: var(--raised);
+}
+.witness .witness-answer {
+  padding: 8px 12px;
+  border-left: 2px solid var(--gold);
+  background: var(--raised);
+  font-size: 16px;
+}
+.case-file {
+  border-top: 1px solid var(--border);
+  padding: 0;
+}
+.case-file summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  padding: 12px 0;
+  list-style: none;
+}
+.case-file summary::-webkit-details-marker {
+  display: none;
+}
+.case-file summary > span:first-child {
+  min-width: 0;
+}
+.case-file summary strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.case-file summary small,
+.case-file > div > small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.case-file > div {
+  margin: 0 0 14px;
+  padding: 0 10px 1px 12px;
+  border-left: 2px solid var(--border);
+}
+.case-file summary:focus-visible {
+  outline: 2px solid #a17e3b;
+  outline-offset: -2px;
+}
+.case-status {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.case-status.now {
+  color: var(--gold);
+}
+.case-file[open] summary strong {
+  color: var(--gold);
+}
+.recorded-order {
+  font-weight: 600;
+}
+.case-terms > summary {
+  display: list-item;
+  list-style: revert;
+  font-size: 14px;
+  color: var(--gold);
+  padding: 8px 0;
+}
+.case-terms > summary::-webkit-details-marker {
+  display: inline;
+}
+.case-terms dl {
+  margin: 0 0 12px;
+}
+.case-terms dt {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.case-terms dd {
+  margin: 3px 0 0;
+  color: var(--muted);
+}
+.section-hint {
+  margin-top: -2px !important;
+}
+.roll-credit {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.roll-credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+.audience-note {
+  display: flex;
+  gap: 14px;
+  padding: 20px;
+}
+.audience-note > svg {
+  flex-shrink: 0;
+  color: var(--gold);
+  margin-top: 4px;
+}
+.audience-note small,
+.estate-card small {
+  color: var(--gold);
+  font-size: 13px;
+}
+.estate-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 15px;
+}
+.estate-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.estate-card h3 {
+  margin-top: 5px;
+}
+.estate-card p {
+  flex: 1;
+}
+.estate-card meter {
+  height: 13px;
+  width: 100%;
+  margin: 7px 0 1px;
+  accent-color: var(--gold);
+}
+.estate-card meter::-webkit-meter-optimum-value {
+  background: var(--raised);
+}
+.estate-card .audience-priority {
+  margin-top: 13px;
+  font-size: 13px;
+}
+.folio-empty {
+  padding: 22px;
+}
+.folio-empty h2 {
+  font-size: 29px;
+}
+.prepared-questions {
+  margin: 14px 0 7px;
+}
+.prepared-questions > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.prepared-questions button {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--raised);
+  color: var(--gold);
+  font-size: 13px;
+  padding: 6px 9px;
+}
+.prepared-questions button:hover {
+  background: var(--raised);
+}
+.custom-counsel {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  padding: 13px;
+  margin-top: 13px;
+}
+.custom-counsel h3 {
+  font-size: 25px;
+}
+.custom-counsel p {
+  margin: 5px 0;
+}
+.custom-counsel small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+@media (max-width: 1000px) {
+  .estate-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio-grid {
+    grid-template-columns: minmax(142px, 0.58fr) minmax(0, 1.6fr);
+  }
+}
+@media (max-width: 620px) {
+  .folio-grid,
+  .estate-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roll-tools {
+    gap: 8px;
+  }
+  .roll-tools label {
+    min-width: 0;
+  }
+  .roll-tools label:last-child {
+    width: 41%;
+  }
+  .roll-tools input,
+  .roll-tools select {
+    font-size: 14px;
+  }
+  .place-index {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .place-index header {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    gap: 5px;
+  }
+  .place-index header small,
+  .index-list {
+    display: none;
+  }
+  .index-select {
+    display: block;
+    width: 60%;
+    margin: 0;
+    background-color: var(--ground);
+  }
+  .roll-banner {
+    min-height: 150px;
+  }
+  .roll-banner h1 {
+    font-size: 45px;
+  }
+  .roll-banner p {
+    font-size: 12px;
+  }
+  .roll-tabs button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  .seat-folio > header,
+  .folio-summary,
+  .folio-section {
+    padding: 15px;
+  }
+  .map-mini {
+    font-size: 12px !important;
+  }
+  .witness blockquote {
+    font-size: 16px;
+  }
+  .case-file summary strong {
+    font-size: 15px;
+  }
+  .estate-cards {
+    gap: 9px;
+  }
+  .roll-credit {
+    line-height: 1.6;
+  }
+}
+.crown-accounts {
+  margin: 19px clamp(19px, 2.6vw, 42px) 0;
+  padding: 16px 19px;
+}
+.crown-accounts > header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.crown-accounts h2 {
+  font-size: 30px;
+  margin-top: 3px;
+}
+.crown-accounts > p,
+.account-causes p {
+  margin: 8px 0;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.crown-accounts > small,
+.chest-value small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.chest-value {
+  text-align: right;
+}
+.chest-value strong {
+  display: block;
+  font: 28px var(--serif);
+}
+.crown-accounts details > summary,
+.question-index > summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 14px;
+}
+.account-lines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 21px;
+  margin-top: 10px;
+}
+.account-lines > div {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 5px 0;
+  font-size: 14px;
+}
+.account-causes h3 {
+  font-size: 22px;
+  margin-top: 13px;
+}
+.audience-return {
+  margin: 0 clamp(19px, 2.6vw, 42px) 12px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gold);
+}
+.question-index {
+  margin: 10px 0;
+}
+.question-index > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.question-index button {
+  padding: 5px 8px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--gold);
+}
+@media (max-width: 620px) {
+  .crown-accounts {
+    margin: 14px 14px 0;
+    padding: 14px;
+  }
+  .account-lines {
+    grid-template-columns: 1fr;
+  }
+  .audience-return {
+    margin: 0 14px 12px;
+  }
+  .chest-value strong {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,491 @@
+.royal-window {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.royal-window .tableau {
+  flex: 1;
+  min-height: 0;
+}
+.reigning .tableau-copy {
+  padding: clamp(18px, 2.45vw, 52px);
+}
+.reigning .tableau h1 {
+  font-size: clamp(2rem, min(3.45vw, 5.65vh), 4.8rem);
+  margin-top: 9px;
+}
+.reigning .tableau:after {
+  background: linear-gradient(0deg, #111616fa, #1116168c 29%, transparent 78%);
+}
+.realm-view {
+  height: 49%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #131919;
+  color: #e7e2d6;
+  border-top: 1px solid #ffffff18;
+}
+.realm-head,
+.realm-head button,
+.small-chart-buttons button,
+.margin-report footer,
+.margin-report footer button,
+.province-attribution {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.realm-head {
+  padding: 0 18px;
+  min-height: 45px;
+  gap: 21px;
+}
+.realm-head button {
+  padding: 10px 0;
+  font: 500 0.92rem var(--sans);
+  color: #b4bdb9;
+}
+.realm-head .open-full {
+  margin-left: auto;
+  font-size: 0.83rem;
+}
+.realm-head button[aria-pressed="true"],
+.realm-head button:hover,
+.margin-report footer button,
+.view-account {
+  color: #f3cd8e;
+}
+.district-map {
+  flex: 1;
+  min-height: 0;
+}
+.district-map .court-atlas.atlas-compact {
+  background: #161d1e;
+  border: 0;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  min-height: 0;
+  --atlas-ink: #eee2c3;
+  --atlas-line: #ffffff15;
+  --atlas-muted: #ccc;
+}
+.district-map .atlas-compact.court-atlas .atlas-screen {
+  height: auto;
+  flex: 1;
+  min-height: 0;
+  filter: sepia(0.09) brightness(0.93);
+}
+.district-map .court-atlas .atlas-toolbar {
+  padding: 0 12px;
+  border: 0;
+  background: #1f2727;
+  flex-shrink: 0;
+}
+.district-map .court-atlas .atlas-modes {
+  flex-wrap: nowrap;
+  gap: 0;
+  justify-content: space-around;
+}
+.district-map .court-atlas .atlas-mode {
+  padding: 5px 3px;
+  font: 500 clamp(0.71rem, 1.05vw, 0.9rem) var(--sans);
+  min-height: 37px;
+  color: #c3c9c4;
+  border-bottom-width: 2px;
+}
+.district-map .court-atlas .atlas-mode:hover,
+.district-map .court-atlas .atlas-mode[aria-pressed="true"] {
+  color: #ffe0a9;
+  background: transparent;
+  border-color: #d4b277;
+}
+.district-map .court-atlas .atlas-index {
+  padding: 6px 17px;
+  gap: 14px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  background: #161d1e;
+}
+.district-map .court-atlas .atlas-site-stats {
+  min-width: 0;
+}
+.district-map .court-atlas .atlas-site-info strong,
+.district-map .court-atlas .atlas-site-stats strong {
+  color: #eae2d3;
+  font: 500 0.84rem var(--sans);
+}
+.district-map .court-atlas .atlas-site-stats strong {
+  color: #bfc9c4;
+  text-align: right;
+  font-size: 0.8rem;
+}
+.district-map .court-atlas .atlas-open-record {
+  color: #f3cd8e;
+  font: 500 0.82rem var(--sans);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: auto;
+  min-height: 32px;
+}
+.district-map .court-atlas .atlas-tools,
+.district-map .court-atlas .atlas-key,
+.district-map .court-atlas .atlas-layer-description,
+.district-map .court-atlas .atlas-site-info span,
+.district-map .court-atlas .atlas-site-stats span,
+.district-map .court-atlas .atlas-zoom-value,
+.small-chart-buttons,
+.realm-head .close-realm {
+  display: none;
+}
+.reign-trends {
+  padding: 16px clamp(16px, 2vw, 34px);
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  border-top: 1px solid #ffffff13;
+  background: linear-gradient(165deg, #202928, #121717);
+}
+.trend-title,
+.plot-ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #bbc6c0;
+  flex-wrap: wrap;
+}
+.trend-title strong {
+  color: #ffe4b5;
+  font: 1.5rem var(--serif);
+  margin-left: 6px;
+}
+.trend-title select {
+  font-size: 1rem;
+  color: #f8edda;
+  border: none;
+  background: #212b29;
+  padding: 7px 7px 7px 0;
+}
+.trend-plot {
+  position: relative;
+  height: clamp(72px, 13vh, 210px);
+  margin: 10px 0;
+}
+.trend-plot svg,
+.trend-plot input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.trend-plot i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background: #ffe3ad;
+  border: 1px solid #382b1b;
+  border-radius: 50%;
+}
+.trend-plot input {
+  opacity: 0;
+  cursor: crosshair;
+}
+.trend-plot:focus-within {
+  outline: 1px solid var(--gold);
+}
+.reign-trends p {
+  font-size: 0.94rem;
+  color: #d6d7cd;
+  line-height: 1.5;
+  margin: 15px 0 8px;
+}
+.view-account {
+  font-size: 0.87rem;
+  padding: 4px 0;
+}
+.town-face {
+  display: inline-block;
+  flex-shrink: 0;
+  background: url(/art/townsfolk.webp) no-repeat;
+  background-size: 500% 500%;
+  overflow: hidden;
+}
+.province-attribution .town-face,
+.witness-name .town-face {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+.speech .margin-info {
+  margin-left: auto;
+  padding: 0 3px;
+  min-width: 26px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+}
+.margin-info span {
+  color: #b2bfb8;
+  display: grid;
+  place-items: center;
+  font:
+    italic 600 0.85rem/1 Georgia,
+    serif;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #a5afa481;
+  border-radius: 50%;
+}
+.margin-info:hover span,
+.margin-info[aria-expanded="true"] span {
+  color: #141818;
+  background: #f0ce99;
+}
+.margin-report {
+  position: fixed;
+  background: #252e2d;
+  color: #f2ecdf;
+  box-shadow: 0 15px 65px #030608a6;
+  border: 1px solid #665941;
+  border-radius: 12px;
+  padding: 19px 21px;
+  overflow: auto;
+  z-index: 150;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.margin-report > button {
+  float: right;
+  font-size: 1.35rem;
+  color: #dfdfce;
+  line-height: 1;
+  padding: 0 0 8px 9px;
+}
+.margin-report .caption {
+  font-size: 0.7rem;
+}
+.margin-report h3 {
+  margin: 8px 0 3px;
+  font: 1.4rem/1.18 var(--serif);
+  color: #fff7e5;
+}
+.margin-report small {
+  color: #bcc9c1;
+}
+.margin-report p {
+  white-space: pre-line;
+  line-height: 1.5;
+  font-size: 0.93rem;
+  margin: 12px 0;
+  color: #dfdfd7;
+}
+.margin-report footer {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.margin-report footer button {
+  font-size: 0.85rem;
+  padding: 5px 0;
+}
+.speak-panel {
+  position: relative;
+}
+.hearing-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.more-below {
+  border-radius: 14px;
+  padding: 6px 13px;
+  background: #37423e;
+  color: #ffdc9f;
+  font-size: 0.8rem;
+  border: 1px solid #dbc5985c;
+  box-shadow: 0 0 8px #141716;
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .district-map .court-atlas .atlas-toolbar {
+    padding-inline: 2px;
+  }
+  .district-map .court-atlas .atlas-index {
+    padding: 5px 9px;
+    gap: 9px;
+  }
+  .district-map .court-atlas .atlas-readout {
+    flex-wrap: wrap;
+    gap: 2px 5px;
+  }
+  .realm-head {
+    gap: 13px;
+    padding: 0 11px;
+  }
+}
+@media (max-width: 760px) {
+  .royal-window {
+    flex: none;
+  }
+  .royal-window .tableau {
+    flex: none;
+  }
+  .reigning .tableau {
+    height: auto;
+    min-height: 108px;
+  }
+  .reigning .tableau-copy {
+    padding: 15px 18px 10px;
+  }
+  .reigning .tableau h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    margin-top: 3px;
+  }
+  .small-chart-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #111616;
+    padding: 0 18px;
+  }
+  .small-chart-buttons button {
+    color: #f0ce99;
+    font-size: 0.88rem;
+    padding: 7px 0 10px;
+  }
+  .realm-view {
+    display: none;
+  }
+  .realm-view.open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .realm-head {
+    min-height: 55px;
+    gap: 14px;
+    padding: 0 13px;
+  }
+  .realm-head button {
+    font-size: 0.87rem;
+  }
+  .realm-head .close-realm {
+    display: block;
+    margin-left: auto;
+  }
+  .realm-head .open-full {
+    margin-left: 0;
+  }
+  .district-map .court-atlas .atlas-key {
+    display: flex;
+    background: #191f20;
+    color: #d4d6cd;
+  }
+  .district-map .court-atlas .atlas-layer-description {
+    display: block;
+    padding-block: 10px;
+  }
+  .district-map .court-atlas .atlas-readout {
+    flex-wrap: wrap;
+    gap: 3px 8px;
+  }
+  .district-map .court-atlas .atlas-mode {
+    font-size: clamp(0.72rem, 3.3vw, 0.95rem);
+    min-height: 42px;
+  }
+  .reign-trends {
+    padding: 25px;
+  }
+  .trend-plot {
+    height: 30vh;
+  }
+  .speech header:has(.margin-info) {
+    position: relative;
+    padding-right: 26px;
+  }
+  .speech header .margin-info {
+    position: absolute;
+    right: 0;
+    top: -3px;
+  }
+}
+@media (max-height: 670px) and (max-width: 760px) {
+  .reigning .tableau {
+    min-height: 53px;
+  }
+  .reigning .tableau h1 {
+    font-size: 1.3rem;
+  }
+  .reigning .tableau-copy {
+    padding-block: 6px;
+  }
+}
+@media (max-height: 520px) and (max-width: 760px) {
+  .reigning .tableau {
+    display: none;
+  }
+}
+.app-shell
+  .district-map
+  .court-atlas.atlas-compact
+  .atlas-mode[aria-pressed="true"] {
+  background: transparent;
+  border-bottom-color: var(--gold);
+}
+.app-shell .district-map .court-atlas.atlas-compact .atlas-open-record {
+  padding-inline: 3px;
+  background: transparent;
+  color: var(--gold);
+}
+.app-shell .district-map .court-atlas.atlas-compact .atlas-open-record:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .hearing-actions {
+    gap: 7px;
+  }
+  .more-below {
+    font-size: 0;
+    padding: 4px 7px;
+  }
+  .more-below:before {
+    content: "↓";
+    font-size: 1rem;
+  }
+}
+@media (max-width: 370px) {
+  .thread-heading h2 {
+    font-size: 1.23rem;
+  }
+  .realm-head {
+    gap: 9px;
+    padding-inline: 9px;
+  }
+  .realm-head button {
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+}
+@media (max-height: 520px) and (min-width: 761px) {
+  .reigning.audience-wrap {
+    grid-template-columns: 39fr 61fr;
+  }
+  .reigning .realm-view {
+    height: 100%;
+  }
+  .audience-wrap:not(.reigning) .royal-window {
+    display: none;
+  }
+}
