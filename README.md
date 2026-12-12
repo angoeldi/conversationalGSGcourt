@@ -1,4 +1,25 @@
-# The Court (spec kit)
+# The Court
+
+In August 1492 the collector at the London wharf reports a missing bale of wool. Bray wants a levy. Stanley wants you to pay two clerks to check the books. Can you afford to wait until the ships sail?
+
+![The clerk challenges Stanley's account during a hearing at Westminster](docs/assets/westminster.png)
+
+## Play the Westminster campaign
+
+Run these commands from the repository root with Node 20.19+ and pnpm 9.15.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm play
+```
+
+Open the local address printed by the server. **You can play all 40 sittings without a model, API key, account, Docker or database setup.** The tutorial begins with a practice hearing. When you reach the wool customs, try “Check Stanley’s claim” and “I’ll believe him anyway”. Ask the clerk to review your draft before you seal it.
+
+The [campaign guide](apps/westminster/README.md) covers local saves, the atlas, the settlement and optional model setup. **Ollama**, **Groq** and **OpenRouter** can give a second opinion on an unusual proposal. You choose whether to ask each time.
+
+## Original scenario builder and game
+
+The original multi-scenario game and its model integrations are still available through `pnpm dev`. The following sections cover that version.
 
 Conversational GSG concept: a deterministic nation model with a UI scaffold for generative court content.
 

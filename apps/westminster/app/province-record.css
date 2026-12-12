@@ -1,0 +1,199 @@
+.province-record {
+  margin-top: 18px;
+  scroll-margin-top: 12px;
+}
+.province-record:focus {
+  outline: none;
+}
+.province-record:focus-visible {
+  outline: 2px solid #77754d;
+}
+.province-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.province-heading h2 {
+  font: 400 clamp(29px, 3vw, 42px) / 1.08 var(--serif);
+  margin: 5px 0;
+}
+.province-heading p,
+.province-attribution {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.province-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.85fr);
+}
+.province-main,
+.province-body aside {
+  min-width: 0;
+  padding: 18px 24px;
+}
+.province-body aside {
+  border-left: 1px solid var(--border);
+  background: var(--raised);
+}
+.province-record h3 {
+  font: 400 25px/1.15 var(--serif);
+  margin: 4px 0 9px;
+}
+.province-record p {
+  line-height: 1.5;
+}
+.province-description {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+.province-voice blockquote {
+  border-left: 2px solid var(--border);
+  margin: 12px 0;
+  padding-left: 14px;
+  font: 400 21px/1.35 var(--serif);
+}
+.province-question,
+.province-witnesses {
+  border-top: 1px solid var(--border);
+}
+.province-question summary,
+.province-witnesses > summary,
+.province-directory > summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 10px 0;
+}
+.province-question p,
+.province-court p {
+  margin: 0 0 12px;
+}
+.province-source {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  text-underline-offset: 2px;
+}
+.province-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.province-chips button {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 10px;
+  color: var(--gold);
+  background: var(--ground);
+  cursor: pointer;
+  font: 500 14px/1.3 var(--sans);
+}
+.province-chips button:hover {
+  background: var(--raised);
+}
+.province-letter {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.province-letter p,
+.province-neighbours p {
+  margin: 6px 0;
+}
+.province-letter small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 8px 0;
+}
+.province-letter .letter-subject {
+  font: 400 21px/1.28 var(--serif);
+  margin: 12px 0;
+}
+.province-letter .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.letter-tracking,
+.letter-reply {
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+.province-paper-link {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  background: var(--raised);
+  color: var(--gold);
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+.province-paper-link small {
+  margin-left: auto;
+}
+.province-directory {
+  padding: 0 24px 2px;
+  border-top: 1px solid var(--border);
+}
+.province-directory > summary {
+  padding-block: 14px;
+}
+.province-directory > summary span {
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 4px;
+}
+.province-directory h4 {
+  margin: 2px 0 8px;
+  font-size: 14px;
+}
+.province-directory .province-chips {
+  margin-bottom: 14px;
+}
+.arrival-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.arrival-strip button {
+  color: var(--gold);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+@media (max-width: 780px) {
+  .province-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .province-body aside {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .province-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 500px) {
+  .province-heading,
+  .province-main,
+  .province-body aside {
+    padding: 14px;
+  }
+  .province-directory {
+    padding-inline: 14px;
+  }
+}

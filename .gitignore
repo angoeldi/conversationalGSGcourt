@@ -50,3 +50,12 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Local campaigns, keys and deployment files
+apps/westminster/.data/
+.dev.vars*
+.openai/
+.wrangler/
+*.pem
+.env.*
+!.env.example

@@ -1,5 +1,10 @@
 # TODO
 
+## Completed · Westminster
+
+- [x] Make the England campaign playable from a fresh install with written counsel, two local saves and an optional model for unusual proposals.
+- [x] Cover the tutorial, disputed claims, reversible choices, the campaign calendar and the province atlas with automated checks.
+
 ## Urgent
 
 - **Objective:** Close the turn-resolution loop by ensuring every player-facing world change is emitted as a validated `ActionBundle` and replayable event.
